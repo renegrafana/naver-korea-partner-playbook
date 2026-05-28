@@ -1,0 +1,370 @@
+
+<html>
+<head>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f6fa;
+    --border: #dfe3ec;
+    --text: #23272f;
+    --muted: #6b7280;
+    --accent: #e84d0e;
+    --accent2: #0077cc;
+    --green: #16a34a;
+    --yellow: #d97706;
+    --red: #dc2626;
+    --purple: #7c3aed;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; padding: 40px 20px; }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 2rem; color: var(--text); margin-bottom: 8px; }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 32px; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .badge-high { background: #dcfce7; color: var(--green); border: 1px solid #bbf7d0; }
+  .badge-med { background: #fef3c7; color: var(--yellow); border: 1px solid #fde68a; }
+  .badge-low { background: #fee2e2; color: var(--red); border: 1px solid #fecaca; }
+  .badge-active { background: #dbeafe; color: var(--accent2); border: 1px solid #bfdbfe; }
+
+  .account-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 24px; }
+  .account-card h2 { color: var(--text); font-size: 1.3rem; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+  .field-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .field-value { color: var(--text); font-size: 0.95rem; margin-bottom: 8px; }
+
+  .playbook-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin-bottom: 20px; position: relative; }
+  .playbook-card.top { border-left: 4px solid var(--accent); }
+  .playbook-rank { position: absolute; top: 16px; right: 20px; font-size: 2rem; color: rgba(0,0,0,0.06); font-weight: 800; }
+  .playbook-card h3 { color: var(--text); font-size: 1.15rem; margin-bottom: 4px; }
+  .playbook-card .one-liner { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+
+  .why-section { margin-bottom: 16px; }
+  .why-section h4 { color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+  .why-section ul { list-style: none; padding-left: 0; }
+  .why-section li { padding: 4px 0 4px 16px; position: relative; font-size: 0.9rem; color: var(--text); }
+  .why-section li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
+
+  .discovery-section { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 16px; margin-top: 16px; }
+  .discovery-section h4 { color: var(--accent2); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 10px; }
+  .discovery-section ol { padding-left: 20px; }
+  .discovery-section li { font-size: 0.88rem; color: var(--text); margin-bottom: 6px; }
+
+  .partner-angle { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; padding: 16px; margin-top: 16px; }
+  .partner-angle h4 { color: var(--accent); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 8px; }
+  .partner-angle p { font-size: 0.88rem; }
+
+  .intel-section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 24px; }
+  .intel-section h2 { color: var(--text); font-size: 1.2rem; margin-bottom: 16px; }
+  .intel-item { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .intel-item:last-child { border-bottom: none; }
+  .intel-date { color: var(--muted); font-size: 0.78rem; }
+  .intel-text { font-size: 0.9rem; }
+
+  .ranking-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .ranking-table th { text-align: left; color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; padding: 8px; border-bottom: 2px solid var(--border); }
+  .ranking-table td { padding: 8px; font-size: 0.88rem; border-bottom: 1px solid var(--border); }
+  .ranking-table tr:hover { background: rgba(0,0,0,0.02); }
+
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🇰🇷 Naver Korea — Partner Prospecting Playbook</h1>
+<p class="subtitle">Prepared for partner engagement planning · May 28, 2026</p>
+
+<!-- ACCOUNT CARD -->
+<div class="account-card">
+  <h2>Account Snapshot</h2>
+  <div class="grid-2">
+    <div>
+      <div class="field-label">Company</div>
+      <div class="field-value">Naver Corporation</div>
+      <div class="field-label">Industry</div>
+      <div class="field-value">Internet Software & Services</div>
+      <div class="field-label">Estimated Revenue</div>
+      <div class="field-value">$1B–$10B</div>
+      <div class="field-label">Employees</div>
+      <div class="field-value">~4,760</div>
+      <div class="field-label">HQ</div>
+      <div class="field-value">Seongnam, South Korea</div>
+    </div>
+    <div>
+      <div class="field-label">Segment</div>
+      <div class="field-value">Medium Touch (APAC)</div>
+      <div class="field-label">Status</div>
+      <div class="field-value">Non-contracted (active evaluation)</div>
+      <div class="field-label">Current Evaluation</div>
+      <div class="field-value">Grafana Enterprise (self-managed)</div>
+      <div class="field-label">Key Competitor</div>
+      <div class="field-value">In-house monitoring solution</div>
+      <div class="field-label">Technology Signals</div>
+      <div class="field-value">OpenTelemetry adopted</div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET INTEL -->
+<div class="intel-section">
+  <h2>🔍 External Intelligence</h2>
+  <div class="intel-item">
+    <div class="intel-date">May 2026</div>
+    <div class="intel-text"><strong>$270M AI Data Center Investment:</strong> Naver received 400 billion won loan from South Korea's FSC for "Gak Sejong" AI data center in Sejong City. Powering HyperCLOVA X model and GPU server deployment. <a href="https://www.europesays.com/korea/30851/">[Source]</a></div>
+  </div>
+  <div class="intel-item">
+    <div class="intel-date">Mar 2026</div>
+    <div class="intel-text"><strong>AMD Strategic Collaboration:</strong> Naver Cloud expanding deployment of AMD EPYC processors (6th-Gen "Venice") + AMD Instinct MI455X GPUs. Joint optimization of AI services and software stacks. <a href="https://www.amd.com/en/newsroom/press-releases/2026-3-18-amd-and-naver-cloud-announce-strategic-collab.html">[Source]</a></div>
+  </div>
+  <div class="intel-item">
+    <div class="intel-date">May 2026</div>
+    <div class="intel-text"><strong>₩1 Trillion Content Ecosystem:</strong> Naver investing 1 trillion won over 5 years in AI-powered content. AI Briefing has 30M monthly users. AI Tab surpassed 3M users. Product-native LLM with 10B records dataset. <a href="https://biz.chosun.com/en/en-it/2026/05/28/KSW4VXRYOJGJHKPY5JYF2YO75Y/">[Source]</a></div>
+  </div>
+  <div class="intel-item">
+    <div class="intel-date">2026 Community</div>
+    <div class="intel-text"><strong>Naver uses OpenTelemetry:</strong> Korean observability community guide lists "Naver OTel" alongside Coupang (Datadog) and Kakao (Grafana) as Korean enterprise reference points. <a href="https://www.youngju.dev/blog/culture/2026-05-16-network-service-observability-2026-ebpf-cilium-hubble-pixie-pyroscope-grafana-loki-tempo-netdata-deep-dive">[Source]</a></div>
+  </div>
+</div>
+
+<!-- TOP 3 PLAYBOOKS -->
+<h2 style="color: var(--text); margin-bottom: 16px; font-size: 1.3rem;">Top 3 Playbooks for Partner Prospecting</h2>
+
+<!-- PLAYBOOK 1: AI OBSERVABILITY -->
+<div class="playbook-card top">
+  <div class="playbook-rank">#1</div>
+  <h3>AI Observability</h3>
+  <div class="one-liner">Add AI Observability for LLM monitoring, prompt analytics, and AI pipeline health</div>
+  <span class="badge badge-high">HIGH Confidence</span>
+  <p style="font-size: 0.85rem; color: var(--muted); margin-top: 8px;">
+    <strong>Primary:</strong> De-risk Business Operations (HIGH — anchored in <a href="https://www.europesays.com/korea/30851/">$270M AI data center</a>, <a href="https://www.amd.com/en/newsroom/press-releases/2026-3-18-amd-and-naver-cloud-announce-strategic-collab.html">AMD GPU collaboration</a>) · 
+    <strong>Secondary:</strong> Accelerate Time to Market (MED — anchored in <a href="https://biz.chosun.com/en/en-it/2026/05/28/KSW4VXRYOJGJHKPY5JYF2YO75Y/">HyperCLOVA X scaling</a>)
+  </p>
+
+  <div class="why-section">
+    <h4>Why Do Anything?</h4>
+    <ul>
+      <li>AI applications fail in user-facing ways existing observability can't see — hallucinations, drift, broken tool calls, latency spikes inside agent loops.</li>
+      <li>Naver is running HyperCLOVA X at scale (30M monthly AI Briefing users, AI Tab at 3M+) — any drift, latency spike, or token cost anomaly impacts tens of millions of users. <a href="https://biz.chosun.com/en/en-it/2026/05/28/KSW4VXRYOJGJHKPY5JYF2YO75Y/">[ChosunBiz]</a></li>
+      <li>With $270M+ deployed into AI GPU infrastructure (AMD MI455X, EPYC Venice), Naver needs visibility into model training/inference costs and health — without it, spend is uncontrolled. <a href="https://www.europesays.com/korea/30851/">[w.media]</a></li>
+      <li>Korea's sovereign AI mandate creates additional pressure: monitoring must demonstrate operational reliability to the FSC and regulators backing the investment. <a href="https://www.europesays.com/korea/30851/">[FSC funding]</a></li>
+    </ul>
+  </div>
+
+  <div class="why-section">
+    <h4>Why Grafana?</h4>
+    <ul>
+      <li>Grafana's AI Observability is built on OpenTelemetry GenAI semantic conventions — Naver already uses OTel, so instrumentation is a thin SDK layer on top of their existing telemetry pipeline.</li>
+      <li>Unlike standalone LLM observability tools, Grafana unifies AI telemetry with metrics, logs, traces, and profiles in the same platform — no new tool to adopt.</li>
+      <li>Provider-agnostic: Naver uses multiple AI providers and frameworks (HyperCLOVA X, AMD ROCm) — an OTel-based approach survives provider switches and framework updates.</li>
+    </ul>
+  </div>
+
+  <div class="why-section">
+    <h4>Why Now?</h4>
+    <ul>
+      <li>Naver's AI infrastructure is scaling <em>right now</em>: Gak Sejong data center is under construction, next-gen HyperCLOVA X model being deployed, AI Tab entering production. Observability needs to be in place before scale, not after. <a href="https://www.amd.com/en/newsroom/press-releases/2026-3-18-amd-and-naver-cloud-announce-strategic-collab.html">[AMD PR]</a></li>
+      <li>The active Grafana Enterprise evaluation creates a natural bundle opportunity — AI Observability can land alongside the GE license.</li>
+      <li>Naver's content creator program (Mate, launching June 2026) depends on AI Briefing citation accuracy — monitoring prompt quality and model behavior is existential for the program's credibility.</li>
+    </ul>
+  </div>
+
+  <div class="discovery-section">
+    <h4>🎯 Discovery Questions</h4>
+    <ol>
+      <li>"Is your team running AI or ML workloads in production — or planning to in the next 12 months?"</li>
+      <li>"How are you currently monitoring HyperCLOVA X model performance — token costs, response latency, hallucination rate?"</li>
+      <li>"With the new GPU infrastructure deployment (AMD MI455X), how do you plan to gain visibility into training pipeline health and inference cost optimization?"</li>
+      <li>"Is there a team evaluating AI tooling for internal platforms or operations? Who owns AI observability today?"</li>
+      <li>"You're already using OpenTelemetry — have you looked at OTel's GenAI semantic conventions for instrumenting LLM workloads?"</li>
+      <li>"If nothing changed in your AI observability setup over the next 12 months, what risk builds up as you scale AI services to more users?"</li>
+    </ol>
+  </div>
+
+  <div class="partner-angle">
+    <h4>🤝 Partner Positioning</h4>
+    <p>Lead with <strong>AI infrastructure advisory</strong>: "We help Korea's largest enterprises operationalize their AI investments. Naver's $270M data center build and HyperCLOVA X scale-out need production-grade AI observability — we've seen what happens when companies scale AI without it." Position as the <strong>bridge between Naver's AI platform team and Grafana's AI Observability capabilities</strong>. The partner adds value through Korean-language implementation support and on-site engagement in Seoul/Seongnam.</p>
+  </div>
+</div>
+
+<!-- PLAYBOOK 2: FIRST PANE OF GLASS -->
+<div class="playbook-card top">
+  <div class="playbook-rank">#2</div>
+  <h3>First Pane of Glass</h3>
+  <div class="one-liner">Consolidate fragmented observability into a single pane of glass</div>
+  <span class="badge badge-med">MED Confidence</span>
+  <p style="font-size: 0.85rem; color: var(--muted); margin-top: 8px;">
+    <strong>Primary:</strong> Lower TCO (MED — anchored in in-house monitoring as primary competitor) · 
+    <strong>Secondary:</strong> De-risk Business Operations (MED — anchored in OTel + multi-tool environment)
+  </p>
+
+  <div class="why-section">
+    <h4>Why Do Anything?</h4>
+    <ul>
+      <li>Consolidating onto a single observability frontend reduces overlapping vendor contracts, agent overhead, and the per-team cost of maintaining multiple dashboards.</li>
+      <li>Naver currently runs in-house monitoring alongside OpenTelemetry — engineers likely context-switch between custom tools, OTel-based views, and per-BU dashboards during incidents.</li>
+      <li>With 4,760 employees across Search, Cloud, AI, Content, and Commerce BUs, siloed monitoring creates duplicate work and inconsistent incident response across teams.</li>
+    </ul>
+  </div>
+
+  <div class="why-section">
+    <h4>Why Grafana?</h4>
+    <ul>
+      <li>Grafana is vendor-neutral, built on open standards (Prometheus, OpenTelemetry, OpenMetrics) — it connects to Naver's existing OTel pipeline and in-house monitoring without rip-and-replace.</li>
+      <li>RBAC and Enterprise plugins mean Grafana can serve both internal engineering and external developer access — a key security requirement for Naver.</li>
+    </ul>
+  </div>
+
+  <div class="why-section">
+    <h4>Why Now?</h4>
+    <ul>
+      <li>Multi-threading into additional stakeholders beyond the current technical champion is a key opportunity for the partner to add value.</li>
+      <li>Naver's rapid expansion across AI services (AI Tab, Smart Lens, Mate) increases the urgency for a unified observability layer before fragmentation deepens further.</li>
+    </ul>
+  </div>
+
+  <div class="discovery-section">
+    <h4>🎯 Discovery Questions</h4>
+    <ol>
+      <li>"How do your engineers currently troubleshoot issues across your observability stack? How many different tools do they open?"</li>
+      <li>"Do you track MTTR? How has the fragmentation between your in-house monitoring and OTel-based tools impacted incident resolution?"</li>
+      <li>"Are different BUs (Search, Cloud, AI, Commerce) managing observability independently, or is there a centralized platform team?"</li>
+      <li>"Would reducing the need to navigate multiple tools help your engineers focus more on fixing issues rather than searching for data?"</li>
+      <li>"What feedback have your engineers shared about the current troubleshooting workflow across your in-house monitoring system?"</li>
+    </ol>
+  </div>
+
+  <div class="partner-angle">
+    <h4>🤝 Partner Positioning</h4>
+    <p>The partner's role is to help <strong>multi-thread the conversation</strong> — specifically into the Director of Engineering and CTO offices. Position as the local implementation and post-sales support arm, reducing Naver's perceived risk of adopting a non-Korean vendor. Korean-language onboarding, RBAC configuration support, and external-access security implementation are high-value partner services.</p>
+  </div>
+</div>
+
+<!-- PLAYBOOK 3: APPLICATION OBSERVABILITY -->
+<div class="playbook-card top">
+  <div class="playbook-rank">#3</div>
+  <h3>Application Observability</h3>
+  <div class="one-liner">End-to-end APM with traces, service maps, and SLOs</div>
+  <span class="badge badge-med">MED Confidence</span>
+  <p style="font-size: 0.85rem; color: var(--muted); margin-top: 8px;">
+    <strong>Primary:</strong> Accelerate Time to Market (MED — anchored in Naver's rapid AI service launches) · 
+    <strong>Secondary:</strong> Lower TCO (MED — anchored in OTel-native, avoids per-host APM pricing)
+  </p>
+
+  <div class="why-section">
+    <h4>Why Do Anything?</h4>
+    <ul>
+      <li>SRE teams hunting across separate metrics, logs, and traces during incidents — by the time correlation is stitched manually, users have already felt the impact.</li>
+      <li>Naver operates massive-scale distributed services (Search, AI Briefing with 30M users, AI Tab, Smart Lens) — each is a microservices environment where service dependency visibility is critical.</li>
+      <li>Naver is launching multiple AI services simultaneously (AI Tab beta, Smart Lens in June, Mate creator program) — each needs production APM from day one.</li>
+    </ul>
+  </div>
+
+  <div class="why-section">
+    <h4>Why Grafana?</h4>
+    <ul>
+      <li>Application Observability is OpenTelemetry-native and supports eBPF auto-instrumentation — Naver's existing OTel investment carries over directly.</li>
+      <li>Usage-based pricing avoids per-host APM cost penalties that competitors would impose on Naver's containerized, GPU-heavy infrastructure.</li>
+      <li>Natural expansion from Grafana Enterprise — if they're adopting GE for dashboards, App Observability adds immediate value on the same platform.</li>
+    </ul>
+  </div>
+
+  <div class="why-section">
+    <h4>Why Now?</h4>
+    <ul>
+      <li>Smart Lens launch end of June 2026 is a natural catalyst — new AI-powered service needs APM instrumentation.</li>
+      <li>Can be positioned as a follow-on engagement beyond the initial GE deployment, giving the partner a longer-term services play.</li>
+    </ul>
+  </div>
+
+  <div class="discovery-section">
+    <h4>🎯 Discovery Questions</h4>
+    <ol>
+      <li>"How do you currently monitor your applications? What tools do your teams use for metrics, logs, and traces?"</li>
+      <li>"How long does it take to troubleshoot application issues across your distributed services (Search, Cloud, AI)?"</li>
+      <li>"What languages and frameworks are your applications built on? Are you running microservices?"</li>
+      <li>"How important is avoiding vendor lock-in to your organization?"</li>
+      <li>"As you launch new AI services (Smart Lens, AI Tab), how do you plan to instrument them for production monitoring?"</li>
+    </ol>
+  </div>
+
+  <div class="partner-angle">
+    <h4>🤝 Partner Positioning</h4>
+    <p>Position App Observability as the <strong>expansion play</strong> after Grafana Enterprise lands. The partner can own the App Observability implementation: OTel Collector configuration, service map setup, SLO/SLI definition for Naver's most critical user-facing services. This creates a <strong>recurring services engagement</strong> beyond the initial license sale.</p>
+  </div>
+</div>
+
+<!-- FULL RANKING TABLE -->
+<div class="account-card">
+  <h2>Full Playbook Ranking</h2>
+  <table class="ranking-table">
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Playbook</th>
+        <th>Category</th>
+        <th>Confidence</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td><strong>AI Observability</strong></td>
+        <td>Product Whitespace</td>
+        <td><span class="badge badge-high">HIGH</span></td>
+        <td>$270M AI investment, HyperCLOVA X at scale, OTel already adopted</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>First Pane of Glass</strong></td>
+        <td>General</td>
+        <td><span class="badge badge-med">MED</span></td>
+        <td>In-house + OTel fragmentation, active evaluation validates need</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>Application Observability</strong></td>
+        <td>Product Whitespace</td>
+        <td><span class="badge badge-med">MED</span></td>
+        <td>Massive microservices estate, multiple AI service launches, OTel-native</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>OSS LGTM → Cloud</td>
+        <td>General</td>
+        <td><span class="badge badge-low">LOW</span></td>
+        <td>Customer prefers self-managed GE; possible future Cloud interest</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Profiles (Pyroscope)</td>
+        <td>Product Whitespace</td>
+        <td><span class="badge badge-low">LOW</span></td>
+        <td>GPU workload optimization potential, but no direct evidence of profiling need</td>
+      </tr>
+      <tr>
+        <td>—</td>
+        <td style="color: var(--muted);">Datadog Takeout</td>
+        <td style="color: var(--muted);">Competitive</td>
+        <td style="color: var(--muted);">N/A</td>
+        <td style="color: var(--muted);">No evidence of Datadog footprint. Competitor is in-house solution.</td>
+      </tr>
+      <tr>
+        <td>—</td>
+        <td style="color: var(--muted);">Splunk / New Relic / Elastic</td>
+        <td style="color: var(--muted);">Competitive</td>
+        <td style="color: var(--muted);">N/A</td>
+        <td style="color: var(--muted);">No evidence of these competitors at Naver</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p style="color: var(--muted); font-size: 0.78rem; margin-top: 32px; text-align: center;">
+  Sources: Salesforce account data, Gong call intelligence, external research · May 28, 2026
+</p>
+
+</div>
+</body>
+</html>
